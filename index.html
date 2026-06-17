@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ニュース | CHUM APARTMENT チャムアパートメント</title>
+<meta name="description" content="チャムアパートメントのニュース・お知らせ。メディア掲載、プレスリリース、お知らせをお届けします。沖縄ブランド経産牛「母恵牛（ぼけいぎゅう）」プロジェクトの最新情報。">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CHUM APARTMENT">
+<meta property="og:title" content="ニュース | CHUM APARTMENT チャムアパートメント">
+<meta property="og:description" content="チャムアパートメントのニュース・お知らせ。メディア掲載、プレスリリース、最新情報をお届けします。">
+<meta property="og:url" content="https://news.chum-apt.net/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============== Header ============== -->
+<header class="site-header">
+  <div class="inner">
+    <a href="#/" class="brand" aria-label="CHUM APARTMENT ニューストップへ">
+      <span class="brand-en">CHUM APARTMENT</span>
+      <span class="brand-jp">チャムアパートメント・ニュース</span>
+    </a>
+    <a class="home-link-top" href="https://chum-apt.net/" target="_blank" rel="noopener">本体サイトへ →</a>
+  </div>
+</header>
+
+<!-- ============== Hero ============== -->
+<section class="hero">
+  <p class="hero-eyebrow">News &amp; Topics</p>
+  <h1 class="display-jp">お知らせ</h1>
+  <div class="hero-ornament" aria-hidden="true"></div>
+  <p class="hero-lede">メディア掲載やプレスリリース、チャムアパートメントからのお知らせをお届けします。</p>
+</section>
+
+<!-- ============== Category Tabs ============== -->
+<nav class="cat-tabs" id="cat-tabs" aria-label="カテゴリ絞り込み">
+  <button type="button" class="tab is-active" data-cat="all">すべて</button>
+  <button type="button" class="tab" data-cat="media">メディア掲載</button>
+  <button type="button" class="tab" data-cat="press">プレスリリース</button>
+  <button type="button" class="tab" data-cat="news">お知らせ</button>
+</nav>
+
+<!-- ============== Main ============== -->
+<main id="app" class="container">
+  <!-- List view -->
+  <ul id="news-list" class="news-list" hidden></ul>
+  <p id="empty-state" class="empty-state" hidden>該当するお知らせはありません。</p>
+
+  <!-- Detail view -->
+  <article id="news-detail" class="news-detail" hidden></article>
+
+  <!-- Loading / error -->
+  <p id="loading" class="loading">読み込み中…</p>
+  <p id="error-state" class="empty-state" hidden>記事を読み込めませんでした。</p>
+</main>
+
+<!-- ============== Footer ============== -->
+<footer class="site-footer">
+  <div class="inner">
+    <span class="brand-en">CHUM APARTMENT</span>
+    <div class="brand-jp">チャムアパートメント</div>
+    <a class="home-link" href="https://chum-apt.net/" target="_blank" rel="noopener">本体サイトへ →</a>
+    <p class="copy">© 2026 CHUM APARTMENT</p>
+  </div>
+</footer>
+
+<script src="js/news.js"></script>
+</body>
+</html>

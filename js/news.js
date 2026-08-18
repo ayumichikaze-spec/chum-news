@@ -22,6 +22,12 @@
   var $error   = document.getElementById("error-state");
   var $tabs    = document.getElementById("cat-tabs");
 
+  // Lightbox refs
+  var $lb      = document.getElementById("lightbox");
+  var $lbImg   = document.getElementById("lightbox-img");
+  var $lbClose = document.getElementById("lightbox-close");
+  var lbOpener = null;      // 拡大前にフォーカスしていた要素（閉じたら戻す）
+
   var ARTICLES = [];        // sorted, newest first
   var activeCat = "all";    // current list filter
 
@@ -131,10 +137,14 @@
     document.title = a.title + " | CHUM APARTMENT ニュース";
 
     var imgs = Array.isArray(a.images) ? a.images.filter(nonEmpty) : [];
-    var imagesHTML = imgs.map(function (src) {
-      return '<figure class="detail-figure">' +
-               '<img src="' + escapeHTML(src) + '" alt="' + escapeHTML(a.title) + '" loading="lazy">' +
-             '</figure>';
+    var imagesHTML = imgs.map(function (src, i) {
+      var alt = a.title + (imgs.length > 1 ? "（画像" + (i + 1) + "）" : "");
+      return '<button type="button" class="detail-figure" ' +
+               'data-full="' + escapeHTML(src) + '" data-alt="' + escapeHTML(alt) + '" ' +
+               'aria-label="' + escapeHTML(alt) + ' を拡大表示">' +
+               '<img src="' + escapeHTML(src) + '" alt="' + escapeHTML(alt) + '" loading="lazy">' +
+               '<span class="detail-figure-hint" aria-hidden="true">クリックで拡大</span>' +
+             '</button>';
     }).join("");
 
     // body: split on blank lines into paragraphs
@@ -168,14 +178,53 @@
         '</div>' +
         '<h1 class="detail-title">' + escapeHTML(a.title) + '</h1>' +
       '</header>' +
-      (imagesHTML ? '<div class="detail-images">' + imagesHTML + '</div>' : '') +
       '<div class="detail-body">' + paras + '</div>' +
+      (imagesHTML ? '<div class="detail-images">' + imagesHTML + '</div>' : '') +
       buttonsHTML +
       '<a class="back-link back-link-bottom" href="#/">← 一覧へ戻る</a>';
 
     show($detail);
     window.scrollTo(0, 0);
   }
+
+  // ---- Lightbox ----
+  function openLightbox(src, alt) {
+    if (!$lb || !nonEmpty(src)) return;
+    $lbImg.setAttribute("src", src);
+    $lbImg.setAttribute("alt", alt || "");
+    lbOpener = document.activeElement;
+    show($lb);
+    document.body.classList.add("no-scroll");
+    if ($lbClose) $lbClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!$lb || $lb.hidden) return;
+    hide($lb);
+    $lbImg.setAttribute("src", "");
+    $lbImg.setAttribute("alt", "");
+    document.body.classList.remove("no-scroll");
+    // 拡大前に押した画像へフォーカスを戻す（キーボード操作の迷子を防ぐ）
+    if (lbOpener && typeof lbOpener.focus === "function") lbOpener.focus();
+    lbOpener = null;
+  }
+
+  // 記事本文は毎回描き直すので、個々の画像ではなく親に1回だけ委譲する
+  $detail.addEventListener("click", function (e) {
+    var fig = e.target.closest(".detail-figure");
+    if (!fig) return;
+    openLightbox(fig.getAttribute("data-full"), fig.getAttribute("data-alt"));
+  });
+
+  if ($lb) {
+    $lb.addEventListener("click", function (e) {
+      // 画像そのもの以外（背景・閉じるボタン）を押したら閉じる
+      if (!e.target.closest(".lightbox-img")) closeLightbox();
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" || e.key === "Esc") closeLightbox();
+  });
 
   // ---- Routing ----
   function parseHash() {
@@ -186,6 +235,7 @@
   }
 
   function route() {
+    closeLightbox();
     document.title = "ニュース | CHUM APARTMENT チャムアパートメント";
     var id = parseHash();
     if (id) {

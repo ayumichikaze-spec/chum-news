@@ -155,7 +155,8 @@
     var buttons = "";
     if (nonEmpty(a.link)) {
       buttons += '<a class="detail-btn btn-link" href="' + escapeHTML(a.link) + '" ' +
-                 'target="_blank" rel="noopener">元記事を見る <span aria-hidden="true">↗</span></a>';
+                 'target="_blank" rel="noopener">' +
+                 escapeHTML(nonEmpty(a.linkLabel) ? a.linkLabel : "元記事を見る") + ' <span aria-hidden="true">↗</span></a>';
     }
     if (nonEmpty(a.pdf)) {
       buttons += '<a class="detail-btn btn-pdf" href="' + escapeHTML(a.pdf) + '" ' +
